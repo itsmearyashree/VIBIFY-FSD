@@ -1,0 +1,856 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Open Sans";
+    font-weight: 400;
+}
+
+body {
+    background: radial-gradient(circle at top, #1d3444, #14212f 60%);
+    color: white;
+}
+
+.App {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 99vw;
+}
+
+.main-content {
+    flex: 1;
+    min-height: calc(100vh - 150px);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.outer-header {
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    height: 70px;
+    z-index: 3000;
+    background: rgba(20, 25, 35, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* LOGO */
+.logo {
+    height: 60px;
+    width: 100px;
+    object-fit: contain;
+}
+
+.inputfield {
+    position: relative;
+    width: 600px;
+    margin-right: 350px;
+}
+
+.inputfield input {
+    width: 100%;
+    padding: 10px 45px 10px 15px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.07);
+    color: white;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.3px;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.inputfield input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.inputfield input:focus {
+    box-shadow: 0 0 0 2px #63ffdb55, 0 0 16px #63ffdb33;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.inputfield button {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #63ffdb;
+    transition: opacity 0.2s;
+}
+
+.inputfield button:hover {
+    opacity: 0.75;
+}
+
+/* SEARCH RESULTS */
+.search-overlay {
+    position: absolute;
+    top: 50px;
+    width: 100%;
+    background: #111;
+    border-radius: 10px;
+    padding: 10px;
+    z-index: 2000;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.search-item {
+    display: flex;
+    gap: 10px;
+    padding: 5px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.search-item img {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+}
+
+.search-item p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.search-item span {
+    font-size: 12px;
+    color: gray;
+}
+
+.search-item:hover {
+    background: rgba(83, 169, 133, 0.08);
+}
+
+.leftPanel {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10%;
+    padding: 10px 40px;
+    background: rgba(20, 25, 35, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(68, 90, 90, 0.6);
+}
+
+.leftPanel a {
+    margin: 0;
+    font-size: 18px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    transition: color 0.25s;
+    position: relative;
+    letter-spacing: 1px;
+}
+
+.leftPanel a:hover {
+    color: #63ffdb;
+}
+
+.leftPanel a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background: #63ffdb;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.leftPanel a:hover::after {
+    width: 100%;
+}
+
+.centerpanel {
+    margin-left: 40px;
+    width: 100%;
+    display: flex;
+    padding: 20px 30px 20px 10px;
+    flex: 1;
+    gap: 10px;
+    flex-direction: column;
+}
+
+.tagline {
+    font-family: "Montserrat Alternates", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+}
+
+.moodboard {
+    font-family: "Montserrat Alternates", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+}
+
+.song-container {
+    width: 100%;
+}
+
+.song-container-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.all-songs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    align-items: flex-start;
+    justify-content: flex-start;
+    border: none;
+    outline: none;
+}
+
+.song-button {
+    border: none;
+    background: transparent;
+}
+
+.songcard {
+    width: 230px;
+    padding: 15px;
+    border-radius: 18px;
+    margin: 10px;
+    background: rgba(30, 41, 59, 0.85);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.songcard:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 36px rgba(56, 189, 248, 0.35);
+    border-color: rgba(56, 189, 248, 0.2);
+}
+
+.songcard img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.song-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: white;
+}
+
+.singer {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.line {
+    width: 800px;
+    align-items: center;
+    height: 2px;
+    background: rgba(194, 191, 191, 0.4);
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.mood-bar {
+    padding: 10px;
+    width: 100%;
+    height: 150px;
+    display: flex;
+    flex-direction: row;
+    gap: 10%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mood-section {
+    padding: 10px;
+    width: 80%;
+    height: 150px;
+    display: flex;
+    flex-direction: row;
+    gap: 15%;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.toggle-slide {
+    font-size: 35px;
+    border: none;
+    color: white;
+    background: transparent;
+    font-weight: bold;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.toggle-slide:hover:not(:disabled) {
+    color: #63ffdb;
+    transform: scale(1.1);
+}
+
+.toggle-slide:disabled {
+    font-size: 35px;
+    border: none;
+    background: transparent;
+    font-weight: bold;
+    color: transparent;
+}
+
+.mood-icons img {
+    height: 100px;
+    width: 100px;
+    border: 2px solid black;
+    border-radius: 50px;
+    object-fit: cover;
+}
+
+.mood-icons {
+    height: 100px;
+    width: 100px;
+    border: 1px solid black;
+    border-radius: 50px;
+}
+
+.mood-icons button {
+    height: 100px;
+    width: 100px;
+    border-radius: 50px;
+    object-fit: cover;
+}
+
+.musicplayer {
+    padding: 10px;
+    position: fixed;
+    display: flex;
+    bottom: 0;
+    left: 0;
+    height: 100px;
+    z-index: 1000;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 20, 30, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 -4px 30px rgba(0, 255, 200, 0.1);
+}
+
+.musicplayer button {
+    height: 75px;
+    width: 50px;
+    background-color: transparent;
+    font-size: 30px;
+    border: none;
+    color: #bbb;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.musicplayer button:hover {
+    color: #63ffdb;
+    transform: scale(1.15);
+}
+
+.description {
+    width: 20%;
+    height: 80%;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    margin-left: 10px;
+    gap: 5px;
+}
+
+.song-desc {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    gap: 5px;
+}
+
+.information {
+    width: 60%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-bar {
+    width: 80%;
+    height: 40%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.outer {
+    width: 80%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.inner {
+    width: 20%;
+    height: 100%;
+    background: #1db954;
+    border-radius: 10px;
+    transition: width 0.2s linear;
+}
+
+.song-duration {
+    width: 17%;
+    height: 80%;
+    text-align: center;
+}
+
+.control-buttons {
+    width: 80%;
+    height: 60%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.additional-buttons {
+    width: 20%;
+    height: 80%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.content {
+    display: flex;
+    width: 100%;
+}
+
+.image img {
+    height: 80px;
+    width: 80px;
+    object-fit: cover;
+    margin: 5px 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.buttons {
+    position: absolute;
+    left: 50%;
+}
+
+.info {
+    height: 30px;
+    width: 30px;
+}
+
+.noise {
+    height: 40px;
+    width: 40px;
+}
+
+.expand {
+    height: 50px;
+    width: 50px;
+}
+
+.songtitle {
+    color: white;
+}
+
+.mess {
+    position: fixed;
+    bottom: 90px;
+    right: 100px;
+    z-index: 1000;
+}
+
+.toast {
+    background-color: #121821;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    letter-spacing: 0.2px;
+}
+
+/* ── Footer ── */
+.footer {
+    padding: 15px;
+    height: 200px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #121821;
+    color: #ccc;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.footer-logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #63ffdb;
+    letter-spacing: 1px;
+}
+
+.footer-tagline {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.footer-divider {
+    width: 1px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+
+.footer-team {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-team-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.footer-members {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 32px;
+}
+
+.footer-member {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+}
+
+.member-name {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+}
+
+.member-branch {
+    font-size: 11px;
+    color: #63ffdb;
+    opacity: 0.7;
+}
+
+/* ── Library ── */
+.library {
+    padding: 20px;
+    background-color: #121212;
+    min-height: 100vh;
+    color: white;
+}
+
+.library-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.library-header h2 {
+    font-size: 28px;
+}
+
+.library-header p {
+    color: gray;
+}
+
+.songs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.song-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(30, 30, 30, 0.9);
+    padding: 10px 15px;
+    border-radius: 10px;
+    transition: background 0.2s, transform 0.15s;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.song-card:hover {
+    background-color: #2a2a2a;
+    transform: translateX(3px);
+}
+
+.song-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.song-index {
+    width: 20px;
+}
+
+.song-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.song-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.heart {
+    cursor: pointer;
+    font-size: 18px;
+    transition: transform 0.2s;
+}
+
+.heart:hover {
+    transform: scale(1.2);
+}
+
+/* ── Language ── */
+.language {
+    padding: 20px 40px;
+    background: #0f172a;
+    min-height: 100vh;
+    color: white;
+}
+
+.language h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+.lang-container {
+    margin-bottom: 40px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.lang {
+    font-size: 30px;
+    margin-bottom: 30px;
+    color: #38bdf8;
+    text-align: center;
+    background: linear-gradient(135deg, #1f2c40, #0f172a);
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: inline-block;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.lang:hover {
+    transform: scale(1.05);
+    color: #7dd3fc;
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.35);
+}
+
+.song-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* ── Mood Icons ── */
+.mood-icon {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mood-icon:hover {
+    transform: scale(1.07);
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(34, 144, 191, 0.4);
+}
+
+.noise, .expand, .info {
+    filter: invert(1);
+}
+
+/* ── Danger Button ── */
+.bt {
+    background-color: #A52A2A;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    transition: background 0.3s, transform 0.2s;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+}
+
+.bt:hover {
+    background-color: #7F1D1D;
+    transform: scale(1.05);
+}
+
+/* ── Explore ── */
+.explore {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.explore-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.explore-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.explore-header p {
+    font-size: 14px;
+    color: #6b6b7a;
+}
+
+.explore-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 16px;
+}
+
+.cards-grid .songcard {
+    width: 100%;
+    margin: 0;
+}
+
+.cards-grid .songcard-img-wrap {
+    width: 100%;
+    height: 155px;
+}
+
+.artist-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.artist-card:hover {
+    transform: translateY(-4px);
+}
+
+.artist-thumb {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(99, 255, 219, 0.2);
+    transition: border-color 0.25s;
+}
+
+.artist-card:hover .artist-thumb {
+    border-color: rgba(99, 255, 219, 0.6);
+}
+
+.artist-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.artist-genre {
+    font-size: 11px;
+    color: #6b6b7a;
+}
